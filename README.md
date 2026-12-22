@@ -2,8 +2,8 @@
 
 [![ci](https://github.com/owenng71/pipe-chunk/actions/workflows/ci.yml/badge.svg)](https://github.com/owenng71/pipe-chunk/actions/workflows/ci.yml)
 
-A parallel file copier in C11 and POSIX threads, built to study **bounded buffers, backpressure and
-robust I/O** on Linux.
+A parallel file copier in C11 and POSIX threads, built to study bounded buffers, backpressure and
+robust I/O on Linux.
 
 A **reader** thread splits the input into fixed-size blocks, **worker** threads compute a SHA-256
 checksum for each block, and a **writer** thread `pwrite`s every block to its offset in the output
@@ -11,10 +11,8 @@ and records `seq,offset,len,sha256` in a manifest. Bounded queues and a fixed bu
 constant when one stage is slower than the others. The copy must stay correct under partial reads
 and writes, interrupted system calls, a slow output device, a crashing worker and Ctrl+C.
 
-> **Status: in development.** The concurrent pipeline with backpressure, the blocking baseline,
-> rate limiting, metrics, I/O fault injection, worker-failure recovery, graceful Ctrl+C,
-> nonblocking stdin input and `mmap` input are checked in CI, including an end-to-end fault matrix. Benchmarks and their analysis are in [Results](#results).
-> See [Roadmap](#roadmap).
+> **Status: complete.** Every item in the [Roadmap](#roadmap) is done and checked in CI, including
+> an end-to-end fault matrix. Benchmarks and their analysis are in [Results](#results).
 
 ---
 

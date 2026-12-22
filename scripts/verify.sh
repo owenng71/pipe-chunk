@@ -27,7 +27,7 @@ awk -F, -v size="$size" '
 
 n=$(wc -l < "$sorted")
 if [ "$n" -gt 0 ]; then
-    # limit: spot-checks 3 block hashes, not all — full per-block check is too slow in bash for 1 GB files
+    # limit: spot-checks 3 block hashes, not all: checking every block is too slow in bash for 1 GB files
     for line in 1 "$n" $(( RANDOM % n + 1 )); do
         IFS=, read -r seq off len sha < <(sed -n "${line}p" "$sorted")
         got=$(dd if="$in" bs=1M iflag=skip_bytes,count_bytes skip="$off" count="$len" status=none | sha256sum | cut -d' ' -f1)
